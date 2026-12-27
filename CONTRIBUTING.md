@@ -57,6 +57,19 @@ request. CI runs the same `maat check` gate on every PR.
 - Describe *why*, not just *what* — especially for anything that isn't
   obvious from the diff.
 
+## Contributor License Agreement
+
+Before your first pull request can be merged, you need to sign the
+[Contributor License Agreement](CLA.md). A bot asks on your pull request; you
+sign by replying with the comment it gives you. You sign once, and it covers
+all your contributions.
+
+You keep the copyright in your work. The CLA gives the maintainer a license
+to use it, including the right to distribute the Project under a different
+license in the future, so a single contribution doesn't lock the Project's
+licensing in place. If you contribute as part of your job, make sure your
+employer is fine with that (section 4 of the CLA).
+
 ## Reporting bugs and requesting features
 
 Use [GitHub Issues](https://github.com/getmaat/maat/issues). For

@@ -279,6 +279,8 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for development setup.
 
 ## License
 
-Apache-2.0. See [`LICENSE`](LICENSE).
+Apache-2.0. See [`LICENSE`](LICENSE). Contributions are accepted under the [Contributor License Agreement](CLA.md).
+
+"Ma'at" and the Ma'at logo are trademarks of Ümit Cebi. The license covers the code, not the name: see [`TRADEMARKS.md`](TRADEMARKS.md) for what is fine without asking.
 
 <sub>Ma'at is the ancient Egyptian concept of truth, balance and order.</sub>
