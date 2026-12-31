@@ -100,6 +100,7 @@ Every valid edge is collected into the generated
 
 ## Notes
 
+- Both LF and CRLF line endings are supported.
 - The parser accepts a YAML subset (see the
   [YAML module](../architecture/modules/yaml-frontmatter.md)); keep values to
   scalars, lists, and lists of simple mappings.
