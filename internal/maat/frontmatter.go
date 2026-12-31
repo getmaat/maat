@@ -21,7 +21,8 @@ func (e *FrontMatterError) Error() string { return e.msg }
 func fmSplit(text string) (map[string]any, string, error) {
 	probe := strings.TrimLeft(text, "\ufeff")
 	leadingWs := text[:len(text)-len(probe)]
-	if !strings.HasPrefix(probe, fmFence+"\n") && strings.TrimSpace(probe) != fmFence {
+	if !strings.HasPrefix(probe, fmFence+"\n") &&
+		!strings.HasPrefix(probe, fmFence+"\r\n") && strings.TrimSpace(probe) != fmFence {
 		return map[string]any{}, text, nil
 	}
 	lines := strings.Split(probe, "\n")
@@ -40,7 +41,12 @@ func fmSplit(text string) (map[string]any, string, error) {
 	}
 	rawMeta := strings.Join(lines[1:closing], "\n")
 	body := strings.Join(lines[closing+1:], "\n")
-	body = strings.TrimPrefix(body, "\n")
+	// Drop one separator line without changing the body's other line endings.
+	if trimmed, ok := strings.CutPrefix(body, "\r\n"); ok {
+		body = trimmed
+	} else {
+		body = strings.TrimPrefix(body, "\n")
+	}
 	var meta any = map[string]any{}
 	if strings.TrimSpace(rawMeta) != "" {
 		parsed, err := yamlParse(rawMeta)

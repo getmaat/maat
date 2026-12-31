@@ -31,8 +31,9 @@ that Ma'at's front-matter and `.maat.yml` actually use, and nothing more.
   `---`-delimited front-matter block and body. Exposes
   `fmSplit(text) (meta map[string]any, body string, err error)` and the
   file-reading convenience `fmRead(path)`. A leading byte-order mark is
-  tolerated, and the single blank line after the closing fence is dropped
-  from the body.
+  tolerated. Both LF and CRLF line endings are supported, and the single
+  blank line after the closing fence is dropped without changing the other
+  body line endings.
 
 ## Interfaces / contracts
 
